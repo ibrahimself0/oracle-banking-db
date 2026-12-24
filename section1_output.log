@@ -1,0 +1,180 @@
+
+FILE_NAME                                                                                                                                                                                               
+------------------------------------------------------------                                                                                                                                            
+C:\ORACLEXE\APP\ORACLE\ORADATA\XE\USERS.DBF                                                                                                                                                             
+C:\ORACLEXE\APP\ORACLE\ORADATA\XE\SYSAUX.DBF                                                                                                                                                            
+C:\ORACLEXE\APP\ORACLE\ORADATA\XE\UNDOTBS1.DBF                                                                                                                                                          
+C:\ORACLEXE\APP\ORACLE\ORADATA\XE\SYSTEM.DBF                                                                                                                                                            
+
+
+Tablespace created.
+
+
+TABLESPACE_NAME FILE_NAME                                                       SIZE_MB AUT     MAX_MB                                                                                                  
+--------------- ------------------------------------------------------------ ---------- --- ----------                                                                                                  
+HOMEWORKTS      C:\ORACLEXE\APP\ORACLE\ORADATA\XE\HOMEWORKTS01.DBF                  334 YES        667                                                                                                  
+HOMEWORKTS      C:\ORACLEXE\APP\ORACLE\ORADATA\XE\HOMEWORKTS02.DBF                  333 YES        667                                                                                                  
+HOMEWORKTS      C:\ORACLEXE\APP\ORACLE\ORADATA\XE\HOMEWORKTS03.DBF                  333 YES        666                                                                                                  
+
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+ORACLE instance started.
+
+Total System Global Area 1068937216 bytes                                                                                                                                                               
+Fixed Size                  2260048 bytes                                                                                                                                                               
+Variable Size             704644016 bytes                                                                                                                                                               
+Database Buffers          356515840 bytes                                                                                                                                                               
+Redo Buffers                5517312 bytes                                                                                                                                                               
+Database mounted.
+
+STATUS                                                                                                                                                                                                  
+------------                                                                                                                                                                                            
+MOUNTED                                                                                                                                                                                                 
+
+
+NAME                                                    STATUS                                                                                                                                          
+------------------------------------------------------- ------------                                                                                                                                    
+C:\ORACLEXE\APP\ORACLE\ORADATA\XE\CONTROL.DBF                                                                                                                                                           
+
+
+Database altered.
+
+
+COMPONENT                      CURRENT_MB                                                                                                                                                               
+------------------------------ ----------                                                                                                                                                               
+shared pool                           252                                                                                                                                                               
+large pool                              4                                                                                                                                                               
+java pool                               4                                                                                                                                                               
+SGA Target                            612                                                                                                                                                               
+DEFAULT buffer cache                  340                                                                                                                                                               
+PGA Target                            412                                                                                                                                                               
+
+6 rows selected.
+
+
+Tablespace created.
+
+
+Database altered.
+
+
+TABLESPACE_NAME FILE_NAME                                                       SIZE_MB                                                                                                                 
+--------------- ------------------------------------------------------------ ----------                                                                                                                 
+HOMEWORK_TEMP   C:\ORACLEXE\APP\ORACLE\ORADATA\XE\HOMEWORK_TEMP01.DBF               200                                                                                                                 
+
+
+System altered.
+
+
+Profile created.
+
+
+RESOURCE_NAME             LIMIT                                                                                                                                                                         
+------------------------- ---------------                                                                                                                                                               
+SESSIONS_PER_USER         2                                                                                                                                                                             
+IDLE_TIME                 15                                                                                                                                                                            
+FAILED_LOGIN_ATTEMPTS     3                                                                                                                                                                             
+PASSWORD_LIFE_TIME        30                                                                                                                                                                            
+PASSWORD_LOCK_TIME        1                                                                                                                                                                             
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Table created.
+
+
+Role created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+ROLE                                                                                                                                                                                                    
+------------------------------                                                                                                                                                                          
+HOMEWORK_ROLE                                                                                                                                                                                           
+
+
+ROLE                           PRIVILEGE                                ADM                                                                                                                             
+------------------------------ ---------------------------------------- ---                                                                                                                             
+HOMEWORK_ROLE                  CREATE SESSION                           NO                                                                                                                              
+HOMEWORK_ROLE                  CREATE ANY INDEX                         NO                                                                                                                              
+
+
+ROLE                           OWNER                          TABLE_NAME                     COLUMN_NAME                    PRIVILEGE                                GRA                                
+------------------------------ ------------------------------ ------------------------------ ------------------------------ ---------------------------------------- ---                                
+HOMEWORK_ROLE                  SYSTEM                         TEST_TABLE                                                    INSERT                                   NO                                 
+HOMEWORK_ROLE                  SYSTEM                         TEST_TABLE                                                    UPDATE                                   NO                                 
+HOMEWORK_ROLE                  SYSTEM                         TEST_TABLE                                                    SELECT                                   NO                                 
+HOMEWORK_ROLE                  SYSTEM                         TEST_TABLE                                                    DELETE                                   NO                                 
+
+
+        ID NAME                                                                                                                                                                                         
+---------- -------------------------------------------------------                                                                                                                                      
+         1 row from SYSTEM                                                                                                                                                                              
+
+
+1 row created.
+
+
+1 row updated.
+
+
+1 row deleted.
+
+
+Commit complete.
+
+
+Index created.
+
+
+INDEX_NAME                     TABLE_OWNER                    TABLE_NAME                                                                                                                                
+------------------------------ ------------------------------ ------------------------------                                                                                                            
+IDX_TEST_NAME                  SYSTEM                         TEST_TABLE                                                                                                                                
+
+DROP TABLE system.test_table
+                  *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+
+    GROUP# MEMBER                                                  STATUS          SIZE_MB                                                                                                              
+---------- ------------------------------------------------------- ------------ ----------                                                                                                              
+         1 C:\ORACLEXE\APP\ORACLE\FAST_RECOVERY_AREA\XE\ONLINELOG\ INACTIVE             50                                                                                                              
+           O1_MF_1_OHQPCMK2_.LOG                                                                                                                                                                        
+                                                                                                                                                                                                        
+         2 C:\ORACLEXE\APP\ORACLE\FAST_RECOVERY_AREA\XE\ONLINELOG\ CURRENT              50                                                                                                              
+           O1_MF_2_OHQPCO4J_.LOG                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+
+System altered.
+
+
+    GROUP# MEMBER                                                  STATUS          SIZE_MB                                                                                                              
+---------- ------------------------------------------------------- ------------ ----------                                                                                                              
+         1 C:\ORACLEXE\APP\ORACLE\FAST_RECOVERY_AREA\XE\ONLINELOG\ CURRENT              50                                                                                                              
+           O1_MF_1_OHQPCMK2_.LOG                                                                                                                                                                        
+                                                                                                                                                                                                        
+         2 C:\ORACLEXE\APP\ORACLE\FAST_RECOVERY_AREA\XE\ONLINELOG\ ACTIVE               50                                                                                                              
+           O1_MF_2_OHQPCO4J_.LOG                                                                                                                                                                        
+                                                                                                                                                                                                        
+

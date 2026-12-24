@@ -1,0 +1,153 @@
+USER is "HOMEWORKU"
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+===== Tables and their tablespace (all must be HOMEWORKTS) =====
+
+TABLE_NAME           TABLESPACE_NAME                                                                                                                                                                    
+-------------------- ---------------                                                                                                                                                                    
+ACCOUNT              HOMEWORKTS                                                                                                                                                                         
+BRANCH               HOMEWORKTS                                                                                                                                                                         
+CARD                 HOMEWORKTS                                                                                                                                                                         
+CUSTOMER             HOMEWORKTS                                                                                                                                                                         
+CUSTOMER_ACCOUNT     HOMEWORKTS                                                                                                                                                                         
+EMPLOYEE             HOMEWORKTS                                                                                                                                                                         
+EXTERNAL_CUSTOMER    HOMEWORKTS                                                                                                                                                                         
+LOAN                 HOMEWORKTS                                                                                                                                                                         
+LOAN_PAYMENT         HOMEWORKTS                                                                                                                                                                         
+TRANSACTIONS         HOMEWORKTS                                                                                                                                                                         
+
+10 rows selected.
+
+===== Named constraints per table (P=PK, U=UNIQUE, R=FK, C=CHECK) =====
+
+TABLE_NAME           C CONSTRAINT_NAME                                                                                                                                                                  
+-------------------- - -------------------------                                                                                                                                                        
+ACCOUNT              C CHK_ACCOUNT_BALANCE                                                                                                                                                              
+ACCOUNT              C CHK_ACCOUNT_TYPE                                                                                                                                                                 
+ACCOUNT              P PK_ACCOUNT                                                                                                                                                                       
+ACCOUNT              R FK_ACCOUNT_BRANCH                                                                                                                                                                
+ACCOUNT              U UQ_ACCOUNT_NUMBER                                                                                                                                                                
+BRANCH               P PK_BRANCH                                                                                                                                                                        
+BRANCH               U UQ_BRANCH_CODE                                                                                                                                                                   
+CARD                 C CHK_CARD_DATES                                                                                                                                                                   
+CARD                 C CHK_CARD_STATUS                                                                                                                                                                  
+CARD                 C CHK_CARD_TYPE                                                                                                                                                                    
+CARD                 P PK_CARD                                                                                                                                                                          
+CARD                 R FK_CARD_ACCOUNT                                                                                                                                                                  
+CARD                 R FK_CARD_CUST_ACC                                                                                                                                                                 
+CARD                 R FK_CARD_CUSTOMER                                                                                                                                                                 
+CARD                 U UQ_CARD_NUMBER                                                                                                                                                                   
+CUSTOMER             P PK_CUSTOMER                                                                                                                                                                      
+CUSTOMER             U UQ_CUSTOMER_EMAIL                                                                                                                                                                
+CUSTOMER_ACCOUNT     C CHK_CUST_ACC_SHARE                                                                                                                                                               
+CUSTOMER_ACCOUNT     P PK_CUSTOMER_ACCOUNT                                                                                                                                                              
+CUSTOMER_ACCOUNT     R FK_CUST_ACC_ACCOUNT                                                                                                                                                              
+CUSTOMER_ACCOUNT     R FK_CUST_ACC_CUSTOMER                                                                                                                                                             
+EMPLOYEE             C CHK_EMPLOYEE_POSITION                                                                                                                                                            
+EMPLOYEE             P PK_EMPLOYEE                                                                                                                                                                      
+EMPLOYEE             R FK_EMPLOYEE_BRANCH                                                                                                                                                               
+EXTERNAL_CUSTOMER    P PK_EXTERNAL_CUSTOMER                                                                                                                                                             
+EXTERNAL_CUSTOMER    U UQ_EXT_CUSTOMER_IBAN                                                                                                                                                             
+LOAN                 C CHK_LOAN_AMOUNT                                                                                                                                                                  
+LOAN                 C CHK_LOAN_RATE                                                                                                                                                                    
+LOAN                 C CHK_LOAN_STATUS                                                                                                                                                                  
+LOAN                 C CHK_LOAN_TERM                                                                                                                                                                    
+LOAN                 P PK_LOAN                                                                                                                                                                          
+LOAN                 R FK_LOAN_CUSTOMER                                                                                                                                                                 
+LOAN_PAYMENT         C CHK_LP_AMOUNT                                                                                                                                                                    
+LOAN_PAYMENT         C CHK_LP_LATE_FEE                                                                                                                                                                  
+LOAN_PAYMENT         C CHK_LP_REMAINING                                                                                                                                                                 
+LOAN_PAYMENT         C CHK_LP_STATUS                                                                                                                                                                    
+LOAN_PAYMENT         P PK_LOAN_PAYMENT                                                                                                                                                                  
+LOAN_PAYMENT         R FK_LP_ACCOUNT                                                                                                                                                                    
+LOAN_PAYMENT         R FK_LP_CUST_ACC                                                                                                                                                                   
+LOAN_PAYMENT         R FK_LP_CUSTOMER                                                                                                                                                                   
+LOAN_PAYMENT         R FK_LP_LOAN                                                                                                                                                                       
+TRANSACTIONS         C CHK_TRX_AMOUNT                                                                                                                                                                   
+TRANSACTIONS         C CHK_TRX_DIFF_ACC                                                                                                                                                                 
+TRANSACTIONS         C CHK_TRX_PARTIES                                                                                                                                                                  
+TRANSACTIONS         C CHK_TRX_TYPE                                                                                                                                                                     
+TRANSACTIONS         P PK_TRANSACTIONS                                                                                                                                                                  
+TRANSACTIONS         R FK_TRX_CARD                                                                                                                                                                      
+TRANSACTIONS         R FK_TRX_ECUSTOMER                                                                                                                                                                 
+TRANSACTIONS         R FK_TRX_EMPLOYEE                                                                                                                                                                  
+TRANSACTIONS         R FK_TRX_RECEIVER                                                                                                                                                                  
+TRANSACTIONS         R FK_TRX_SENDER                                                                                                                                                                    
+
+51 rows selected.
+
+===== Foreign keys: child -> parent =====
+
+TABLE_NAME           CONSTRAINT_NAME           PARENT_TABLE                                                                                                                                             
+-------------------- ------------------------- --------------------                                                                                                                                     
+ACCOUNT              FK_ACCOUNT_BRANCH         BRANCH                                                                                                                                                   
+CARD                 FK_CARD_ACCOUNT           ACCOUNT                                                                                                                                                  
+CARD                 FK_CARD_CUST_ACC          CUSTOMER_ACCOUNT                                                                                                                                         
+CARD                 FK_CARD_CUSTOMER          CUSTOMER                                                                                                                                                 
+CUSTOMER_ACCOUNT     FK_CUST_ACC_ACCOUNT       ACCOUNT                                                                                                                                                  
+CUSTOMER_ACCOUNT     FK_CUST_ACC_CUSTOMER      CUSTOMER                                                                                                                                                 
+EMPLOYEE             FK_EMPLOYEE_BRANCH        BRANCH                                                                                                                                                   
+LOAN                 FK_LOAN_CUSTOMER          CUSTOMER                                                                                                                                                 
+LOAN_PAYMENT         FK_LP_ACCOUNT             ACCOUNT                                                                                                                                                  
+LOAN_PAYMENT         FK_LP_CUST_ACC            CUSTOMER_ACCOUNT                                                                                                                                         
+LOAN_PAYMENT         FK_LP_CUSTOMER            CUSTOMER                                                                                                                                                 
+LOAN_PAYMENT         FK_LP_LOAN                LOAN                                                                                                                                                     
+TRANSACTIONS         FK_TRX_CARD               CARD                                                                                                                                                     
+TRANSACTIONS         FK_TRX_ECUSTOMER          EXTERNAL_CUSTOMER                                                                                                                                        
+TRANSACTIONS         FK_TRX_EMPLOYEE           EMPLOYEE                                                                                                                                                 
+TRANSACTIONS         FK_TRX_RECEIVER           ACCOUNT                                                                                                                                                  
+TRANSACTIONS         FK_TRX_SENDER             ACCOUNT                                                                                                                                                  
+
+17 rows selected.
+
+===== Indexes (only the automatic PK / UNIQUE ones should exist) =====
+
+TABLE_NAME           INDEX_NAME                UNIQUENES                                                                                                                                                
+-------------------- ------------------------- ---------                                                                                                                                                
+ACCOUNT              PK_ACCOUNT                UNIQUE                                                                                                                                                   
+ACCOUNT              UQ_ACCOUNT_NUMBER         UNIQUE                                                                                                                                                   
+BRANCH               PK_BRANCH                 UNIQUE                                                                                                                                                   
+BRANCH               UQ_BRANCH_CODE            UNIQUE                                                                                                                                                   
+CARD                 PK_CARD                   UNIQUE                                                                                                                                                   
+CARD                 UQ_CARD_NUMBER            UNIQUE                                                                                                                                                   
+CUSTOMER             PK_CUSTOMER               UNIQUE                                                                                                                                                   
+CUSTOMER             UQ_CUSTOMER_EMAIL         UNIQUE                                                                                                                                                   
+CUSTOMER_ACCOUNT     PK_CUSTOMER_ACCOUNT       UNIQUE                                                                                                                                                   
+EMPLOYEE             PK_EMPLOYEE               UNIQUE                                                                                                                                                   
+EXTERNAL_CUSTOMER    PK_EXTERNAL_CUSTOMER      UNIQUE                                                                                                                                                   
+EXTERNAL_CUSTOMER    UQ_EXT_CUSTOMER_IBAN      UNIQUE                                                                                                                                                   
+LOAN                 PK_LOAN                   UNIQUE                                                                                                                                                   
+LOAN_PAYMENT         PK_LOAN_PAYMENT           UNIQUE                                                                                                                                                   
+TEST_TABLE           IDX_TEST_NAME             NONUNIQUE                                                                                                                                                
+TRANSACTIONS         PK_TRANSACTIONS           UNIQUE                                                                                                                                                   
+
+16 rows selected.
+

@@ -1,0 +1,137 @@
+USER is "HOMEWORKU"
+===== Point 9: create the supporting indexes =====
+
+Index created.
+
+Elapsed: 00:00:02.14
+
+Index created.
+
+Elapsed: 00:00:00.75
+===== Gather statistics for the changed tables and indexes =====
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:03.65
+===== Point 9 index definitions and sizes =====
+
+INDEX_NAME                     COLUMN_POSITION COLUMN_NAME                                                                                                                                                                  
+------------------------------ --------------- -------------------------                                                                                                                                                    
+IDX_LOAN_CUSTOMER_COV                        1 CUSTOMER_ID                                                                                                                                                                  
+IDX_LOAN_CUSTOMER_COV                        2 LOAN_ID                                                                                                                                                                      
+IDX_LOAN_CUSTOMER_COV                        3 LOAN_AMOUNT                                                                                                                                                                  
+IDX_LP_CUSTOMER_LOAN_COV                     1 CUSTOMER_ID                                                                                                                                                                  
+IDX_LP_CUSTOMER_LOAN_COV                     2 LOAN_ID                                                                                                                                                                      
+IDX_LP_CUSTOMER_LOAN_COV                     3 PAYMENT_DATE                                                                                                                                                                 
+IDX_LP_CUSTOMER_LOAN_COV                     4 PAYMENT_ID                                                                                                                                                                   
+IDX_LP_CUSTOMER_LOAN_COV                     5 PAYMENT_AMOUNT                                                                                                                                                               
+IDX_LP_CUSTOMER_LOAN_COV                     6 REMAINING_BALANCE                                                                                                                                                            
+IDX_LP_CUSTOMER_LOAN_COV                     7 PAYMENT_STATUS                                                                                                                                                               
+IDX_LP_CUSTOMER_LOAN_COV                     8 LATE_FEE                                                                                                                                                                     
+
+11 rows selected.
+
+Elapsed: 00:00:00.37
+
+SEGMENT_NAME                      SIZE_MB                                                                                                                                                                                   
+------------------------------ ----------                                                                                                                                                                                   
+IDX_LOAN_CUSTOMER_COV                .125                                                                                                                                                                                   
+IDX_LP_CUSTOMER_LOAN_COV                5                                                                                                                                                                                   
+
+2 rows selected.
+
+Elapsed: 00:00:00.71
+===== Point 9 EXPLAIN PLAN after indexes =====
+
+0 rows deleted.
+
+Elapsed: 00:00:00.01
+
+Commit complete.
+
+Elapsed: 00:00:00.00
+
+Explained.
+
+Elapsed: 00:00:00.02
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 929366811                                                                                                                                                                                                  
+                                                                                                                                                                                                                            
+-----------------------------------------------------------------------------------------------------------                                                                                                                 
+| Id  | Operation                      | Name                     | Rows  | Bytes | Cost (%CPU)| Time     |                                                                                                                 
+-----------------------------------------------------------------------------------------------------------                                                                                                                 
+|   0 | SELECT STATEMENT               |                          |     2 |   182 |     8  (25)| 00:00:01 |                                                                                                                 
+|   1 |  SORT ORDER BY                 |                          |     2 |   182 |     8  (25)| 00:00:01 |                                                                                                                 
+|*  2 |   HASH JOIN                    |                          |     2 |   182 |     7  (15)| 00:00:01 |                                                                                                                 
+|   3 |    NESTED LOOPS                |                          |     2 |   100 |     3   (0)| 00:00:01 |                                                                                                                 
+|   4 |     TABLE ACCESS BY INDEX ROWID| CUSTOMER                 |     1 |    36 |     2   (0)| 00:00:01 |                                                                                                                 
+|*  5 |      INDEX UNIQUE SCAN         | PK_CUSTOMER              |     1 |       |     1   (0)| 00:00:01 |                                                                                                                 
+|*  6 |     INDEX RANGE SCAN           | IDX_LOAN_CUSTOMER_COV    |     2 |    28 |     1   (0)| 00:00:01 |                                                                                                                 
+|*  7 |    INDEX RANGE SCAN            | IDX_LP_CUSTOMER_LOAN_COV |    80 |  3280 |     3   (0)| 00:00:01 |                                                                                                                 
+-----------------------------------------------------------------------------------------------------------                                                                                                                 
+                                                                                                                                                                                                                            
+Query Block Name / Object Alias (identified by operation id):                                                                                                                                                               
+-------------------------------------------------------------                                                                                                                                                               
+                                                                                                                                                                                                                            
+   1 - SEL$9E43CB6E                                                                                                                                                                                                         
+   4 - SEL$9E43CB6E / C@SEL$1                                                                                                                                                                                               
+   5 - SEL$9E43CB6E / C@SEL$1                                                                                                                                                                                               
+   6 - SEL$9E43CB6E / L@SEL$1                                                                                                                                                                                               
+   7 - SEL$9E43CB6E / LP@SEL$2                                                                                                                                                                                              
+                                                                                                                                                                                                                            
+Predicate Information (identified by operation id):                                                                                                                                                                         
+---------------------------------------------------                                                                                                                                                                         
+                                                                                                                                                                                                                            
+   2 - access("LP"."LOAN_ID"="L"."LOAN_ID")                                                                                                                                                                                 
+   5 - access("C"."CUSTOMER_ID"=100000)                                                                                                                                                                                     
+   6 - access("L"."CUSTOMER_ID"=100000)                                                                                                                                                                                     
+   7 - access("LP"."CUSTOMER_ID"=100000)                                                                                                                                                                                    
+
+31 rows selected.
+
+Elapsed: 00:00:00.11
+===== Point 9 AFTER indexes - run 1 (cache warm-up) =====
+Elapsed: 00:00:00.01
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+         36  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+         18  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+       3403  bytes sent via SQL*Net to client                                                                                                                                                                               
+        523  bytes received via SQL*Net from client                                                                                                                                                                         
+          2  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+         80  rows processed                                                                                                                                                                                                 
+
+===== Point 9 AFTER indexes - run 2 (record this) =====
+Elapsed: 00:00:00.00
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+          0  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+          8  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+       3403  bytes sent via SQL*Net to client                                                                                                                                                                               
+        523  bytes received via SQL*Net from client                                                                                                                                                                         
+          2  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+         80  rows processed                                                                                                                                                                                                 
+
+===== Quota after point 9 indexes =====
+
+TABLESPACE_NAME                   USED_MB   QUOTA_MB REMAINING_MB                                                                                                                                                           
+------------------------------ ---------- ---------- ------------                                                                                                                                                           
+HOMEWORKTS                         15.063        100       84.938                                                                                                                                                           
+
+1 row selected.
+
+Elapsed: 00:00:00.01

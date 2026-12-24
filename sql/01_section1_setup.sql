@@ -9,7 +9,7 @@
 --     SELECT file_name FROM dba_data_files;
 -- and change the line below if your Oracle is installed elsewhere
 -- (e.g. C:\oraclexe\app\oracle\oradata\XE).
-DEFINE datadir = C:\oracle\app\oracle\oradata\XE
+DEFINE datadir = C:\ORACLEXE\APP\ORACLE\ORADATA\XE
 
 SET VERIFY OFF
 SET ECHO ON

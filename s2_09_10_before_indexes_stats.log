@@ -1,0 +1,69 @@
+USER is "HOMEWORKU"
+===== Point 9 BEFORE indexes - run 1 (cache warm-up) =====
+Elapsed: 00:00:01.12
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+         36  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+        722  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+       3403  bytes sent via SQL*Net to client                                                                                                                                                                               
+        523  bytes received via SQL*Net from client                                                                                                                                                                         
+          2  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+         80  rows processed                                                                                                                                                                                                 
+
+===== Point 9 BEFORE indexes - run 2 (record this) =====
+Elapsed: 00:00:00.00
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+          0  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+        712  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+       3403  bytes sent via SQL*Net to client                                                                                                                                                                               
+        523  bytes received via SQL*Net from client                                                                                                                                                                         
+          2  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+         80  rows processed                                                                                                                                                                                                 
+
+===== Point 10 BEFORE indexes - run 1 (cache warm-up) =====
+Elapsed: 00:00:00.16
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+         22  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+        737  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+     104872  bytes sent via SQL*Net to client                                                                                                                                                                               
+        743  bytes received via SQL*Net from client                                                                                                                                                                         
+         22  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+       2003  rows processed                                                                                                                                                                                                 
+
+===== Point 10 BEFORE indexes - run 2 (record this) =====
+Elapsed: 00:00:00.04
+
+Statistics
+----------------------------------------------------------                                                                                                                                                                  
+         22  recursive calls                                                                                                                                                                                                
+          0  db block gets                                                                                                                                                                                                  
+        737  consistent gets                                                                                                                                                                                                
+          0  physical reads                                                                                                                                                                                                 
+          0  redo size                                                                                                                                                                                                      
+     104872  bytes sent via SQL*Net to client                                                                                                                                                                               
+        743  bytes received via SQL*Net from client                                                                                                                                                                         
+         22  SQL*Net roundtrips to/from client                                                                                                                                                                              
+          1  sorts (memory)                                                                                                                                                                                                 
+          0  sorts (disk)                                                                                                                                                                                                   
+       2003  rows processed                                                                                                                                                                                                 
+

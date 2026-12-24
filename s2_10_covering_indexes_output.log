@@ -1,0 +1,36 @@
+USER is "HOMEWORKU"
+===== Point 10: create covering indexes =====
+
+Index created.
+
+
+Index created.
+
+===== Gather new index statistics =====
+
+PL/SQL procedure successfully completed.
+
+===== Point 10 index definitions and sizes =====
+
+INDEX_NAME                COLUMN_POSITION COLUMN_NAME
+------------------------- --------------- -------------------------
+IDX_CUSTOMER_NAME_COV                   1 CUSTOMER_ID
+IDX_CUSTOMER_NAME_COV                   2 FIRST_NAME
+IDX_CUSTOMER_NAME_COV                   3 LAST_NAME
+IDX_LP_LATE_REPORT_COV                  1 PAYMENT_STATUS
+IDX_LP_LATE_REPORT_COV                  2 LATE_FEE
+IDX_LP_LATE_REPORT_COV                  3 LOAN_ID
+IDX_LP_LATE_REPORT_COV                  4 CUSTOMER_ID
+IDX_LP_LATE_REPORT_COV                  5 PAYMENT_DATE
+IDX_LP_LATE_REPORT_COV                  6 ACCOUNT_CUT_OFF_DATE
+
+9 rows selected.
+
+
+SEGMENT_NAME                 SIZE_MB
+------------------------- ----------
+IDX_CUSTOMER_NAME_COV           .125
+IDX_LP_LATE_REPORT_COV             5
+
+2 rows selected.
+

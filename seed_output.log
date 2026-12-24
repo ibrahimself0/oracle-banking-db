@@ -1,0 +1,35 @@
+USER is "HOMEWORKU"
+===== Row count per table =====
+
+TABLE_NAME            ROW_COUNT                                                                                                                                                                         
+-------------------- ----------                                                                                                                                                                         
+BRANCH                        3                                                                                                                                                                         
+CUSTOMER                      8                                                                                                                                                                         
+EXTERNAL_CUSTOMER             3                                                                                                                                                                         
+EMPLOYEE                      7                                                                                                                                                                         
+ACCOUNT                      10                                                                                                                                                                         
+CUSTOMER_ACCOUNT             13                                                                                                                                                                         
+CARD                          8                                                                                                                                                                         
+LOAN                          6                                                                                                                                                                         
+LOAN_PAYMENT                 13                                                                                                                                                                         
+TRANSACTIONS                 20                                                                                                                                                                         
+
+10 rows selected.
+
+===== Business rules (all must be 0) =====
+
+RULE_CHECK                                              VIOLATIONS                                                                                                                                      
+------------------------------------------------------- ----------                                                                                                                                      
+Accounts without an owner                                        0                                                                                                                                      
+Customers without an account                                     0                                                                                                                                      
+Accounts whose shares do not add up to 100                       0                                                                                                                                      
+Accounts without any transaction                                 0                                                                                                                                      
+Payments by a customer other than the borrower                   0                                                                                                                                      
+Payments on loans that are not APPROVED                          0                                                                                                                                      
+Wrong Remaining_Balance                                          0                                                                                                                                      
+Payment status not matching dates / late fee                     0                                                                                                                                      
+Expired cards not marked EXPIRED                                 0                                                                                                                                      
+Card used on an account it does not belong to                    0                                                                                                                                      
+
+10 rows selected.
+

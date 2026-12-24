@@ -1,0 +1,71 @@
+USER is "HOMEWORKU"
+Quota remaining before load: 98.375 MB                                                                                                                                                                  
+Customers inserted: 1000                                                                                                                                                                                
+Accounts inserted: 1000                                                                                                                                                                                 
+Ownership rows inserted: 1000                                                                                                                                                                           
+Cards inserted: 1000                                                                                                                                                                                    
+Loans inserted: 2000                                                                                                                                                                                    
+Loan payments inserted: 80000                                                                                                                                                                           
+Transactions inserted: 1000                                                                                                                                                                             
+Bulk seed committed successfully.                                                                                                                                                                       
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:03.27
+===== Gather optimizer statistics before baseline plans =====
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:04.87
+===== Bulk row counts =====
+
+TABLE_NAME        BULK_ROWS                                                                                                                                                                             
+---------------- ----------                                                                                                                                                                             
+CUSTOMER               1000                                                                                                                                                                             
+ACCOUNT                1000                                                                                                                                                                             
+CUSTOMER_ACCOUNT       1000                                                                                                                                                                             
+CARD                   1000                                                                                                                                                                             
+LOAN                   2000                                                                                                                                                                             
+LOAN_PAYMENT          80000                                                                                                                                                                             
+TRANSACTIONS           1000                                                                                                                                                                             
+
+7 rows selected.
+
+Elapsed: 00:00:00.07
+===== Late-payment distribution =====
+
+PAYMENT_ST PAYMENT_COUNT TOTAL_LATE_FEES                                                                                                                                                                
+---------- ------------- ---------------                                                                                                                                                                
+LATE               20000         1249040                                                                                                                                                                
+ON_TIME            60000               0                                                                                                                                                                
+
+2 rows selected.
+
+Elapsed: 00:00:00.05
+===== Quota after bulk load =====
+
+TABLESPACE_NAME                   USED_MB   QUOTA_MB REMAINING_MB                                                                                                                                       
+------------------------------ ---------- ---------- ------------                                                                                                                                       
+HOMEWORKTS                          9.938        100       90.063                                                                                                                                       
+
+1 row selected.
+
+Elapsed: 00:00:00.04
+===== Optimizer statistics status =====
+
+TABLE_NAME                       NUM_ROWS     BLOCKS LAST_ANALYZED                                                                                                                                      
+------------------------------ ---------- ---------- ----------------                                                                                                                                   
+ACCOUNT                              1010         13 2026-12-23 07:20                                                                                                                                   
+BRANCH                                  3          5 2026-12-23 07:20                                                                                                                                   
+CARD                                 1008         13 2026-12-23 07:20                                                                                                                                   
+CUSTOMER                             1008         20 2026-12-23 07:20                                                                                                                                   
+CUSTOMER_ACCOUNT                     1013          5 2026-12-23 07:20                                                                                                                                   
+EMPLOYEE                                7          5 2026-12-23 07:20                                                                                                                                   
+EXTERNAL_CUSTOMER                       3          5 2026-12-23 07:20                                                                                                                                   
+LOAN                                 2006         13 2026-12-23 07:20                                                                                                                                   
+LOAN_PAYMENT                        80013        748 2026-12-23 07:20                                                                                                                                   
+TRANSACTIONS                         1020         13 2026-12-23 07:20                                                                                                                                   
+
+10 rows selected.
+
+Elapsed: 00:00:00.40

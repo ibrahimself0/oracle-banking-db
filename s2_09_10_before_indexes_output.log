@@ -1,0 +1,101 @@
+USER is "HOMEWORKU"
+===== Proof: indexes that exist before points 9 and 10 =====
+
+TABLE_NAME           INDEX_NAME                     UNIQUENES                                                                                                                                                               
+-------------------- ------------------------------ ---------                                                                                                                                                               
+CUSTOMER             PK_CUSTOMER                    UNIQUE                                                                                                                                                                  
+CUSTOMER             UQ_CUSTOMER_EMAIL              UNIQUE                                                                                                                                                                  
+LOAN                 PK_LOAN                        UNIQUE                                                                                                                                                                  
+LOAN_PAYMENT         PK_LOAN_PAYMENT                UNIQUE                                                                                                                                                                  
+
+4 rows selected.
+
+
+0 rows deleted.
+
+
+Commit complete.
+
+===== Point 9 query: loan payments for one customer =====
+Target Customer_ID = 100000
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3545024301                                                                                                                                                                                                 
+                                                                                                                                                                                                                            
+-----------------------------------------------------------------------------------------------                                                                                                                             
+| Id  | Operation                      | Name         | Rows  | Bytes | Cost (%CPU)| Time     |                                                                                                                             
+-----------------------------------------------------------------------------------------------                                                                                                                             
+|   0 | SELECT STATEMENT               |              |     2 |   182 |   213   (1)| 00:00:03 |                                                                                                                             
+|   1 |  SORT ORDER BY                 |              |     2 |   182 |   213   (1)| 00:00:03 |                                                                                                                             
+|*  2 |   HASH JOIN                    |              |     2 |   182 |   212   (1)| 00:00:03 |                                                                                                                             
+|   3 |    NESTED LOOPS                |              |     2 |   100 |     7   (0)| 00:00:01 |                                                                                                                             
+|   4 |     TABLE ACCESS BY INDEX ROWID| CUSTOMER     |     1 |    36 |     2   (0)| 00:00:01 |                                                                                                                             
+|*  5 |      INDEX UNIQUE SCAN         | PK_CUSTOMER  |     1 |       |     1   (0)| 00:00:01 |                                                                                                                             
+|*  6 |     TABLE ACCESS FULL          | LOAN         |     2 |    28 |     5   (0)| 00:00:01 |                                                                                                                             
+|*  7 |    TABLE ACCESS FULL           | LOAN_PAYMENT |    80 |  3280 |   205   (1)| 00:00:03 |                                                                                                                             
+-----------------------------------------------------------------------------------------------                                                                                                                             
+                                                                                                                                                                                                                            
+Query Block Name / Object Alias (identified by operation id):                                                                                                                                                               
+-------------------------------------------------------------                                                                                                                                                               
+                                                                                                                                                                                                                            
+   1 - SEL$9E43CB6E                                                                                                                                                                                                         
+   4 - SEL$9E43CB6E / C@SEL$1                                                                                                                                                                                               
+   5 - SEL$9E43CB6E / C@SEL$1                                                                                                                                                                                               
+   6 - SEL$9E43CB6E / L@SEL$1                                                                                                                                                                                               
+   7 - SEL$9E43CB6E / LP@SEL$2                                                                                                                                                                                              
+                                                                                                                                                                                                                            
+Predicate Information (identified by operation id):                                                                                                                                                                         
+---------------------------------------------------                                                                                                                                                                         
+                                                                                                                                                                                                                            
+   2 - access("LP"."LOAN_ID"="L"."LOAN_ID")                                                                                                                                                                                 
+   5 - access("C"."CUSTOMER_ID"=100000)                                                                                                                                                                                     
+   6 - filter("L"."CUSTOMER_ID"=100000)                                                                                                                                                                                     
+   7 - filter("LP"."CUSTOMER_ID"=100000)                                                                                                                                                                                    
+
+31 rows selected.
+
+===== Point 10 query: daily late-loan summary =====
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT                                                                                                                                                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3816807479                                                                                                                                                                                                 
+                                                                                                                                                                                                                            
+--------------------------------------------------------------------------------------                                                                                                                                      
+| Id  | Operation             | Name         | Rows  | Bytes | Cost (%CPU)| Time     |                                                                                                                                      
+--------------------------------------------------------------------------------------                                                                                                                                      
+|   0 | SELECT STATEMENT      |              |  2006 |   170K|   220   (2)| 00:00:03 |                                                                                                                                      
+|   1 |  SORT ORDER BY        |              |  2006 |   170K|   220   (2)| 00:00:03 |                                                                                                                                      
+|   2 |   HASH GROUP BY       |              |  2006 |   170K|   220   (2)| 00:00:03 |                                                                                                                                      
+|*  3 |    HASH JOIN          |              |  2006 |   170K|   218   (1)| 00:00:03 |                                                                                                                                      
+|*  4 |     HASH JOIN         |              |  2006 |    97K|    13   (8)| 00:00:01 |                                                                                                                                      
+|   5 |      TABLE ACCESS FULL| CUSTOMER     |  1008 | 36288 |     7   (0)| 00:00:01 |                                                                                                                                      
+|   6 |      TABLE ACCESS FULL| LOAN         |  2006 | 28084 |     5   (0)| 00:00:01 |                                                                                                                                      
+|*  7 |     TABLE ACCESS FULL | LOAN_PAYMENT | 19712 |   712K|   205   (1)| 00:00:03 |                                                                                                                                      
+--------------------------------------------------------------------------------------                                                                                                                                      
+                                                                                                                                                                                                                            
+Query Block Name / Object Alias (identified by operation id):                                                                                                                                                               
+-------------------------------------------------------------                                                                                                                                                               
+                                                                                                                                                                                                                            
+   1 - SEL$9E43CB6E                                                                                                                                                                                                         
+   5 - SEL$9E43CB6E / C@SEL$2                                                                                                                                                                                               
+   6 - SEL$9E43CB6E / L@SEL$1                                                                                                                                                                                               
+   7 - SEL$9E43CB6E / LP@SEL$1                                                                                                                                                                                              
+                                                                                                                                                                                                                            
+Predicate Information (identified by operation id):                                                                                                                                                                         
+---------------------------------------------------                                                                                                                                                                         
+                                                                                                                                                                                                                            
+   3 - access("L"."LOAN_ID"="LP"."LOAN_ID" AND                                                                                                                                                                              
+              "L"."CUSTOMER_ID"="LP"."CUSTOMER_ID")                                                                                                                                                                         
+   4 - access("C"."CUSTOMER_ID"="L"."CUSTOMER_ID")                                                                                                                                                                          
+   7 - filter("LP"."PAYMENT_DATE">"LP"."ACCOUNT_CUT_OFF_DATE" AND                                                                                                                                                           
+              "LP"."PAYMENT_STATUS"='LATE' AND "LP"."LATE_FEE">0)                                                                                                                                                           
+
+31 rows selected.
+
