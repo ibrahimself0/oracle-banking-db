@@ -1,9 +1,10 @@
 -- Section 2, point 2: internal money transfer
 SET SERVEROUTPUT ON
 SET LINESIZE 200
-SPOOL s2_02_output.log
+SPOOL s2_02_output.log CREATE
 
-CREATE SEQUENCE seq_transactions START WITH 1000 INCREMENT BY 1;
+-- The bulk deposits already occupy 100000..100999 in Transactions.
+CREATE SEQUENCE seq_transactions START WITH 101000 INCREMENT BY 1 NOCYCLE;
 
 CREATE OR REPLACE PROCEDURE sp_transfer (
     p_from_account IN Account.Account_ID%TYPE,
@@ -79,18 +80,5 @@ END sp_transfer;
 /
 SHOW ERRORS
 
--- ---------- tests ----------
-SELECT Account_ID, Balance FROM Account WHERE Account_ID IN (101, 102) ORDER BY 1;
-EXEC sp_transfer(101, 102, 100)
-SELECT Account_ID, Balance FROM Account WHERE Account_ID IN (101, 102) ORDER BY 1;
-
-EXEC sp_transfer(101, 102, -5)
-EXEC sp_transfer(101, 101, 10)
-EXEC sp_transfer(101, 102, 999999)
-EXEC sp_transfer(999, 102, 10)
-EXEC sp_transfer(101, 999, 10)
-
-SELECT Transaction_ID, Amount, Sender_Account_ID, Receiver_Account_ID
-FROM Transactions WHERE Transaction_ID >= 1000 ORDER BY 1;
-
+-- Manual tests live in s2_02_transfer_test.sql. The procedure commits.
 SPOOL OFF

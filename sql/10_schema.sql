@@ -9,7 +9,7 @@
 SET ECHO ON
 SET LINESIZE 200
 SET PAGESIZE 200
-SPOOL schema_output.log
+SPOOL schema_output.log CREATE
 
 SHOW USER
 

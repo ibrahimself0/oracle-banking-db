@@ -2,7 +2,7 @@
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100
-SPOOL s2_01_output.log
+SPOOL s2_01_output.log CREATE
 
 CREATE OR REPLACE FUNCTION fn_customer_net_balance (
     p_customer_id IN Customer.Customer_ID%TYPE

@@ -275,7 +275,7 @@ SELECT COUNT(*) AS test_payments
 FROM Loan_Payment
 WHERE payment_id IN (1000, 1001);
 
--- Expected: 13
+-- Expected: 13 after Base Seed alone, 80013 after the full project installation.
 
 SELECT COUNT(*) AS total_payments
 FROM Loan_Payment;

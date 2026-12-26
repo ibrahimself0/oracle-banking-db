@@ -6,7 +6,7 @@
 -- To reload: @11_seed_clear.sql then @11_seed.sql
 --
 -- Conventions (see design/schema_design.md):
---   * all IDs < 1000 (sequences made later must START WITH 1000)
+--   * all base IDs < 1000. Transactions also reserves 100000..100999 for Bulk Seed.
 --   * Account IDs are 101..110 (101 and 102 are used by Section 2, point 11)
 --   * Ownership_Share is a percentage, total = 100 per account
 --   * Account.Balance is the CURRENT balance (a snapshot); the rows in
@@ -16,8 +16,8 @@
 SET ECHO OFF
 SET DEFINE OFF
 SET FEEDBACK OFF
-WHENEVER SQLERROR EXIT ROLLBACK
-SPOOL seed_output.log
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+SPOOL seed_output.log CREATE
 SHOW USER
 
 -- -------------------------------------------------------------
@@ -174,8 +174,18 @@ INSERT INTO Transactions VALUES (19, TO_DATE('2026-05-18 12:05','YYYY-MM-DD HH24
 -- a large deposit (> 10,000)
 INSERT INTO Transactions VALUES (20, TO_DATE('2026-06-01 09:45','YYYY-MM-DD HH24:MI'), 'DEPOSIT',    11000, 'Bonus deposit',           104, NULL, NULL, NULL, 3);
 
+-- A fresh load must include all 13 payments before the bulk history is added.
+DECLARE
+    v_count NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_count FROM Loan_Payment;
+    IF v_count <> 13 THEN
+        RAISE_APPLICATION_ERROR(-20114, 'Base seed must contain exactly 13 loan payments.');
+    END IF;
+END;
+/
 COMMIT;
-WHENEVER SQLERROR CONTINUE
+SET DEFINE ON
 SET FEEDBACK ON
 
 -- =============================================================

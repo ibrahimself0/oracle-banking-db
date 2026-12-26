@@ -16,8 +16,8 @@ SET LINESIZE 220
 SET PAGESIZE 200
 SET LONG 100000
 SET LONGCHUNKSIZE 100000
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-SPOOL s2_09_10_before_indexes_output.log
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+SPOOL s2_09_10_before_indexes_output.log CREATE
 
 SHOW USER
 DEFINE target_customer_id = 100000
@@ -29,11 +29,6 @@ SELECT table_name, index_name, uniqueness
 FROM user_indexes
 WHERE table_name IN ('CUSTOMER', 'LOAN', 'LOAN_PAYMENT')
 ORDER BY table_name, index_name;
-
--- Remove only older plan rows with our own statement IDs.
-DELETE FROM plan_table
-WHERE statement_id IN ('S2_09_BEFORE', 'S2_10_BEFORE');
-COMMIT;
 
 PROMPT ===== Point 9 query: loan payments for one customer =====
 PROMPT Target Customer_ID = &target_customer_id
@@ -107,5 +102,4 @@ FROM TABLE(
 );
 
 SPOOL OFF
-WHENEVER SQLERROR CONTINUE
 PROMPT Baseline plans saved in s2_09_10_before_indexes_output.log

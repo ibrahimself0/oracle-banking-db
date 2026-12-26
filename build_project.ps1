@@ -1,0 +1,130 @@
+# Builds the single-file SQL*Plus submission, using the modular runner as the manifest.
+[CmdletBinding()]
+param([switch] $Check)
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$sqlRoot = Join-Path $PSScriptRoot 'sql'
+$outputPath = Join-Path $PSScriptRoot 'bank_project.sql'
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$phases = [Collections.Generic.List[string]]::new()
+
+function Expand-Source([string] $FileName, [string] $Stage = '', [string[]] $Parents = @()) {
+    if ($FileName -notmatch '^[a-zA-Z0-9_]+\.sql$' -or $FileName -in $Parents) {
+        throw "Unsafe or circular include: $FileName"
+    }
+    if ($FileName -match 'cleanup|clear|_drop\.sql$') { throw "Forbidden source: $FileName" }
+    $filePath = Join-Path $sqlRoot $FileName
+    $source = [IO.File]::ReadAllLines($filePath, $utf8)
+    if (-not $source.Length) { throw "Empty SQL source: $FileName" }
+    $phases.Add($FileName + ' ' + $Stage)
+    "-- BEGIN $FileName $Stage".TrimEnd()
+    $replaced = 0
+    foreach ($line in $source) {
+        if ($line -match '^\s*@@([a-z0-9_]+\.sql)(?:\s+(after_s2_09|after_s2_10))?\s*$') {
+            $child = $Matches[1]
+            $arg = [string]$Matches[2]
+            Expand-Source $child $arg ($Parents + $FileName)
+        } elseif ($line -match '^\s*(?:@|START\s+(?!WITH\b))') {
+            throw "Unsupported external call in $FileName - $line"
+        } elseif ($line -match '^\s*DEFINE\s+report_stage\s*=\s*&1\s*$') {
+            if (-not $Stage) { throw "Missing report stage for $FileName" }
+            "DEFINE report_stage = $Stage"
+            $replaced++
+        } elseif ($line -match '^\s*--.*(sqlplus\s+\w+/|@\w|@sql|_clear\.sql|_drop\.sql|_cleanup\.sql)') {
+            # Standalone execution notes belong to the modular files.
+            continue
+        } else {
+            $line.TrimEnd()
+        }
+    }
+    if (($Stage -and $replaced -ne 1) -or (-not $Stage -and $replaced)) {
+        throw "Unconsumed parameter in $FileName"
+    }
+    "-- END $FileName"
+}
+
+$active = @(Expand-Source 'run_project.sql')
+$sql = ($active | Where-Object { $_ -notmatch '^\s*--' }) -join "`n"
+$blocked = '(?im)^\s*(?:@|START\s+(?!WITH\b)|CONN(?:ECT)?\s+(?!BY\b)|SHUTDOWN\b|STARTUP\b|ALTER SYSTEM\b|GRANT\b|DROP\b|TRUNCATE TABLE\b|DELETE FROM\b|CREATE BITMAP\b|ACCEPT\b|HOST\b|EXEC(?:UTE)?\s+sp_transfer\b|WHENEVER SQLERROR CONTINUE)'
+if ($sql -match $blocked -or $sql -match '&[0-9]+' -or $sql -match '(?im)^SPOOL\s+\S+\.log(?! CREATE)\s*$') {
+    throw "Unsafe command, unresolved argument or log overwrite: $($Matches[0])"
+}
+# Account updates belong in stored code. No test should consume a transaction ID.
+$outsideStoredCode = $sql -replace '(?ims)^CREATE OR REPLACE (?:FUNCTION|TRIGGER|PROCEDURE)\s+.*?^/\s*$', ''
+if ($outsideStoredCode -match '(?im)^\s*UPDATE\s+Account\b|\bseq_transactions\.NEXTVAL\b') {
+    throw 'A financial demonstration is active.'
+}
+if ($phases -match '(_test\.sql|deadlock|_setup|_grants|_bitmap\.sql)') {
+    throw 'A manual-only file is in the installation path.'
+}
+$ordered = @('install_preflight','10_schema','11_seed','12_bulk_seed','s2_01_net_balance',
+             's2_02_transfer','s2_03_card_trigger','s2_04_loan_payment','s2_05_loan_payment_view',
+             's2_06_audit_log','s2_07_balance_increase','s2_08_cardinality',
+             's2_09_10_before_indexes','s2_09_10_before_indexes_stats',
+             's2_09_loan_payments','s2_10_late_loan_report.sql after_s2_09',
+             's2_10_covering_indexes','s2_10_late_loan_report.sql after_s2_10','verify_project')
+$actual = @($phases | Where-Object { $_ -notmatch '^(run_project|check_project|check_compilation)\.sql ' } |
+    ForEach-Object { $_.TrimEnd() -replace '\.sql$', '' })
+if (($actual -join '|') -ne ($ordered -join '|')) { throw "Incorrect installation order: $actual" }
+if (@($phases -like 'check_compilation.sql *').Count -ne 6 -or
+    @($phases -like 'check_project.sql *').Count -ne 1) { throw 'Required checks are missing.' }
+if ($sql -notmatch '(?is)SET DEFINE OFF.*?SET DEFINE ON.*?&target_customer_id' -or
+    $sql -notmatch '(?im)^CREATE SEQUENCE seq_transactions START WITH 101000\b' -or
+    $sql -notmatch '(?im)^EXIT SUCCESS ROLLBACK\s*$') { throw 'Unsafe SQL*Plus state or transaction sequence.' }
+if ($sql -match '(?im)^\s*(?:ACCEPT |PAUSE\b|(?:EXEC(?:UTE)?\s+)?sp_transfer\s*\()' -or
+    $sql -match '(?im)^.{2400}' -or $sql -match '(?im)^\s*WHENEVER SQLERROR (?!EXIT FAILURE ROLLBACK)') {
+    throw 'Interactive operation, oversized SQL*Plus line, or non-fatal error handler detected.'
+}
+$checks = ($sql -split '(?im)^DEFINE verified_ok = NO', 2)[1]
+foreach ($ddl in [regex]::Matches($sql, '(?im)^CREATE (?:OR REPLACE )?(?:FUNCTION|VIEW|TRIGGER|PROCEDURE|INDEX|SEQUENCE) +(\w+)')) {
+    $name = $ddl.Groups[1].Value
+    if ($checks -notmatch "'$name'") { throw "Missing verification for $name" }
+}
+
+$bundle = [Collections.Generic.List[string]]::new()
+$bundle.Add('-- Generated by build_project.ps1. Edit the sources, then regenerate.')
+$bundle.Add('-- SQL*Plus 11g XE, empty prepared HOMEWORKU only. Start in a new results directory.')
+$bundle.Add('-- For an existing installation use the separate check_project.sql diagnostic.')
+$bundle.Add('-- The commented appendices following EXIT require manual review and separate sessions.')
+$bundle.AddRange([string[]]$active)
+$bundle.Add('')
+$bundle.Add('-- ===== MANUAL APPENDICES ONLY. All lines are disabled. =====')
+$bundle.Add('-- DBA: Section 1 may restart XE. Prepare the user, role and tablespace separately.')
+$bundle.Add('-- Tests: isolate financial examples. Point 11 needs two sessions and a DBA observer.')
+$manual = @('01_section1_setup.sql', 's2_00_grants.sql', 's2_02_transfer_test.sql',
+            's2_03_card_trigger_test.sql', 's2_04_loan_payment_test.sql',
+            's2_05_loan_payment_view_test.sql', 's2_06_audit_log_test.sql',
+            's2_07_balance_increase_test.sql', 's2_08_bitmap.sql', 's2_11_deadlock.sql')
+foreach ($file in $manual) {
+    $bundle.Add("-- ===== MANUAL: $file =====")
+    foreach ($line in (Expand-Source $file)) {
+        $safe = $line -replace '(?i)(IDENTIFIED BY\s+)\S+', '$1"<choose_a_password>"'
+        $safe = $safe -replace '(?i)(CONNECT\s+homeworku)/\S+', '$1'
+        $bundle.Add(('-- ' + $safe).TrimEnd())
+    }
+}
+foreach ($file in (Get-ChildItem -LiteralPath $sqlRoot -File -Filter '*.sql')) {
+    if ($file.Name -notmatch '^(00_|10_drop|11_seed_clear)' -and
+        $file.Name -notin @($phases | ForEach-Object { ($_ -split ' ')[0] })) {
+        throw "Unclassified SQL file: $($file.Name). Declare its intended execution phase."
+    }
+}
+
+$result = ($bundle -join "`n") + "`n"
+if (($result -split '(?m)^EXIT SUCCESS ROLLBACK\r?$', 2)[1] -match '(?m)^(?!\s*--).*\S') {
+    throw 'All manual appendices must be commented out.'
+}
+if ($result -match '(?im)^\s*@|&[0-9]+|(?:sqlplus|connect)\s+homeworku/|^--\s*IDENTIFIED BY\s+[^"]') {
+    throw 'Unexpected file dependency, credential or positional substitution in the bundle.'
+}
+if ($Check) {
+    if (-not (Test-Path -LiteralPath $outputPath -PathType Leaf) -or
+        ([IO.File]::ReadAllText($outputPath, $utf8) -replace "\r\n", "`n") -cne $result) {
+        throw 'bank_project.sql is missing or out of date. Rerun build_project.ps1.'
+    }
+    Write-Output 'OK: the standalone file matches the active runner and the manual appendices.'
+} else {
+    [IO.File]::WriteAllText($outputPath, $result, $utf8)
+    Write-Output "Built $outputPath"
+}

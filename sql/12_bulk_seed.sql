@@ -13,7 +13,7 @@
 --   Customer / Account / Card / Transactions : 100,000 .. 100,999
 --   Loan                                      : 100,000 .. 101,999
 --   Loan_Payment                              : 100,000 .. 179,999
--- The lower range starting at 1,000 stays free for future team sequences.
+-- Transaction IDs produced by seq_transactions start at 101000, above these deposits.
 -- =============================================================
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET ECHO OFF
@@ -21,8 +21,8 @@ SET FEEDBACK ON
 SET TIMING ON
 SET LINESIZE 200
 SET PAGESIZE 100
-WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-SPOOL bulk_seed_output.log
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+SPOOL bulk_seed_output.log CREATE
 
 SHOW USER
 
@@ -274,5 +274,4 @@ ORDER BY table_name;
 
 SPOOL OFF
 SET TIMING OFF
-WHENEVER SQLERROR CONTINUE
 PROMPT Bulk seed completed. Output saved in bulk_seed_output.log

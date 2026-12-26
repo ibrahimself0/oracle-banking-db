@@ -1,7 +1,7 @@
 -- Section 2, point 3: validate any transaction made with a bank card
 SET SERVEROUTPUT ON
 SET LINESIZE 200
-SPOOL s2_03_output.log
+SPOOL s2_03_output.log CREATE
 
 CREATE OR REPLACE TRIGGER trg_trx_card_check
 BEFORE INSERT OR UPDATE OF Card_ID, Sender_Account_ID ON Transactions
@@ -36,23 +36,5 @@ END;
 /
 SHOW ERRORS
 
--- ---------- tests (ROLLBACK at the end, nothing is kept) ----------
--- 1) valid: card 1 on account 101  -> succeeds
-INSERT INTO Transactions (Transaction_ID, Transaction_Type, Amount, Sender_Account_ID, Card_ID)
-VALUES (seq_transactions.NEXTVAL, 'WITHDRAWAL', 10, 101, 1);
-
--- 2) blocked card                  -> ORA-20021
-INSERT INTO Transactions (Transaction_ID, Transaction_Type, Amount, Sender_Account_ID, Card_ID)
-VALUES (seq_transactions.NEXTVAL, 'WITHDRAWAL', 10, 103, 4);
-
--- 3) expired card                  -> ORA-20021 (status EXPIRED)
-INSERT INTO Transactions (Transaction_ID, Transaction_Type, Amount, Sender_Account_ID, Card_ID)
-VALUES (seq_transactions.NEXTVAL, 'WITHDRAWAL', 10, 105, 5);
-
--- 4) card of another account       -> ORA-20023
-INSERT INTO Transactions (Transaction_ID, Transaction_Type, Amount, Sender_Account_ID, Card_ID)
-VALUES (seq_transactions.NEXTVAL, 'WITHDRAWAL', 10, 102, 1);
-
-ROLLBACK;
-
+-- Run s2_03_card_trigger_test.sql manually for the expected errors.
 SPOOL OFF
